@@ -1,0 +1,46 @@
+server:
+  port: ${PORT:${SERVER_PORT:8080}}
+  compression:
+    enabled: true
+
+spring:
+  application:
+    name: skill-connect
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://${DB_HOST:127.0.0.1}:${DB_PORT:5432}/${DB_NAME:skillconnect}}
+    username: ${SPRING_DATASOURCE_USERNAME:${DB_USER:skillconnect}}
+    password: ${SPRING_DATASOURCE_PASSWORD:${DB_PASSWORD:SkillConnectPg2026}}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+  servlet:
+    multipart:
+      max-file-size: 12MB
+      max-request-size: 36MB
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+
+skillconnect:
+  app-origin: ${SKILLCONNECT_APP_ORIGIN:http://localhost:8080}
+  enable-demo-login: ${SKILLCONNECT_ENABLE_DEMO_LOGIN:true}
+  auto-seed-demo: ${SKILLCONNECT_AUTO_SEED_DEMO:true}
+  demo-password: ${SKILLCONNECT_DEMO_PASSWORD:SkillConnectDemo2026!}
+  mail-from: ${SKILLCONNECT_MAIL_FROM:}

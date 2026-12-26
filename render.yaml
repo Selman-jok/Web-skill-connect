@@ -1,0 +1,42 @@
+databases:
+  - name: skill-connect-db
+    databaseName: skillconnect
+    user: skillconnect
+    plan: free
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: skill-connect
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: skill-connect-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: skill-connect-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: skill-connect-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: skill-connect-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: skill-connect-db
+          property: password
+      - key: JAVA_TOOL_OPTIONS
+        value: -XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0
+      - key: SKILLCONNECT_ENABLE_DEMO_LOGIN
+        value: "true"
+      - key: SKILLCONNECT_AUTO_SEED_DEMO
+        value: "true"
+      - key: SKILLCONNECT_DEMO_PASSWORD
+        value: SkillConnectDemo2026!

@@ -1,0 +1,48 @@
+name: skill-connect
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: skill-connect-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-skillconnect}
+      POSTGRES_USER: ${POSTGRES_USER:-skillconnect}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-SkillConnectPg2026}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - skillconnect_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-skillconnect} -d ${POSTGRES_DB:-skillconnect}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  app:
+    build:
+      context: .
+    container_name: skill-connect-app
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-skillconnect}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-skillconnect}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-SkillConnectPg2026}
+      SERVER_PORT: 8080
+      SKILLCONNECT_APP_ORIGIN: http://localhost:${APP_PORT:-8080}
+      SKILLCONNECT_ENABLE_DEMO_LOGIN: ${SKILLCONNECT_ENABLE_DEMO_LOGIN:-true}
+      SKILLCONNECT_AUTO_SEED_DEMO: ${SKILLCONNECT_AUTO_SEED_DEMO:-true}
+      SKILLCONNECT_DEMO_PASSWORD: ${SKILLCONNECT_DEMO_PASSWORD:-SkillConnectDemo2026!}
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/health || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  skillconnect_pg_data:

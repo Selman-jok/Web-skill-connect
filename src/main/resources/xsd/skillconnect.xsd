@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://skillconnect.com/ws"
+           targetNamespace="http://skillconnect.com/ws"
+           elementFormDefault="qualified">
+
+    <!-- 1. Categories -->
+    <xs:element name="GetCategoriesRequest">
+        <xs:complexType>
+            <xs:sequence/>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="GetCategoriesResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="category" type="tns:CategorySoap" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- 2. Search Workers -->
+    <xs:element name="SearchWorkersRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="query" type="xs:string" minOccurs="0"/>
+                <xs:element name="city" type="xs:string" minOccurs="0"/>
+                <xs:element name="category" type="xs:string" minOccurs="0"/>
+                <xs:element name="availability" type="xs:string" minOccurs="0"/>
+                <xs:element name="limit" type="xs:int" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="SearchWorkersResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="total" type="xs:int"/>
+                <xs:element name="worker" type="tns:WorkerSoap" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- 3. Worker Details -->
+    <xs:element name="GetWorkerDetailsRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="workerId" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="GetWorkerDetailsResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="worker" type="tns:WorkerSoap"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- 4. Get Booking Status -->
+    <xs:element name="GetBookingStatusRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="bookingId" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="GetBookingStatusResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="booking" type="tns:BookingSoap"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- 5. Create Booking -->
+    <xs:element name="CreateBookingRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="customerEmail" type="xs:string"/>
+                <xs:element name="workerId" type="xs:string"/>
+                <xs:element name="title" type="xs:string"/>
+                <xs:element name="description" type="xs:string"/>
+                <xs:element name="location" type="xs:string"/>
+                <xs:element name="preferredAt" type="xs:string"/>
+                <xs:element name="budget" type="xs:decimal" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="CreateBookingResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="booking" type="tns:BookingSoap"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- 6. Platform Stats -->
+    <xs:element name="GetPlatformStatsRequest">
+        <xs:complexType>
+            <xs:sequence/>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="GetPlatformStatsResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="totalUsers" type="xs:int"/>
+                <xs:element name="approvedWorkers" type="xs:int"/>
+                <xs:element name="customers" type="xs:int"/>
+                <xs:element name="totalBookings" type="xs:int"/>
+                <xs:element name="completedBookings" type="xs:int"/>
+                <xs:element name="pendingVerifications" type="xs:int"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Complex Types -->
+    <xs:complexType name="CategorySoap">
+        <xs:sequence>
+            <xs:element name="id" type="xs:string"/>
+            <xs:element name="name" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="WorkerSoap">
+        <xs:sequence>
+            <xs:element name="id" type="xs:string"/>
+            <xs:element name="fullName" type="xs:string"/>
+            <xs:element name="city" type="xs:string"/>
+            <xs:element name="category" type="xs:string"/>
+            <xs:element name="experience" type="xs:int"/>
+            <xs:element name="rate" type="xs:string"/>
+            <xs:element name="availability" type="xs:string"/>
+            <xs:element name="rating" type="xs:double"/>
+            <xs:element name="reviewCount" type="xs:int"/>
+            <xs:element name="completedJobs" type="xs:int"/>
+            <xs:element name="bio" type="xs:string"/>
+            <xs:element name="skills" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="BookingSoap">
+        <xs:sequence>
+            <xs:element name="id" type="xs:string"/>
+            <xs:element name="reference" type="xs:string"/>
+            <xs:element name="title" type="xs:string"/>
+            <xs:element name="status" type="xs:string"/>
+            <xs:element name="location" type="xs:string"/>
+            <xs:element name="preferredAt" type="xs:string"/>
+            <xs:element name="budget" type="xs:string" minOccurs="0"/>
+            <xs:element name="customerName" type="xs:string"/>
+            <xs:element name="workerName" type="xs:string"/>
+            <xs:element name="category" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+</xs:schema>
